@@ -1,0 +1,31 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="24" height="24" fill="#F5F5F5"/>
+<g id="Final Web">
+<path d="M-3503 -2868C-3503 -2869.1 -3502.1 -2870 -3501 -2870H24664C24665.1 -2870 24666 -2869.1 24666 -2868V7735C24666 7736.1 24665.1 7737 24664 7737H-3501C-3502.1 7737 -3503 7736.1 -3503 7735V-2868Z" fill="#444444"/>
+<path d="M-3501 -2869H24664V-2871H-3501V-2869ZM24665 -2868V7735H24667V-2868H24665ZM24664 7736H-3501V7738H24664V7736ZM-3502 7735V-2868H-3504V7735H-3502ZM-3501 7736C-3501.55 7736 -3502 7735.55 -3502 7735H-3504C-3504 7736.66 -3502.66 7738 -3501 7738V7736ZM24665 7735C24665 7735.55 24664.6 7736 24664 7736V7738C24665.7 7738 24667 7736.66 24667 7735H24665ZM24664 -2869C24664.6 -2869 24665 -2868.55 24665 -2868H24667C24667 -2869.66 24665.7 -2871 24664 -2871V-2869ZM-3501 -2871C-3502.66 -2871 -3504 -2869.66 -3504 -2868H-3502C-3502 -2868.55 -3501.55 -2869 -3501 -2869V-2871Z" fill="white" fill-opacity="0.1"/>
+<g id="Dropdown After Login" filter="url(#filter0_d_0_1)">
+<rect x="-24" y="-104" width="232" height="168" rx="10" fill="white" shape-rendering="crispEdges"/>
+<rect x="-23.5" y="-103.5" width="231" height="167" rx="9.5" stroke="#F1F1F1" shape-rendering="crispEdges"/>
+<g id="Frame 1171280999">
+<g id="tabler:logout">
+<g id="Group">
+<path id="Vector" d="M14 8V6C14 5.46957 13.7893 4.96086 13.4142 4.58579C13.0391 4.21071 12.5304 4 12 4H5C4.46957 4 3.96086 4.21071 3.58579 4.58579C3.21071 4.96086 3 5.46957 3 6V18C3 18.5304 3.21071 19.0391 3.58579 19.4142C3.96086 19.7893 4.46957 20 5 20H12C12.5304 20 13.0391 19.7893 13.4142 19.4142C13.7893 19.0391 14 18.5304 14 18V16" stroke="#625F5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M9 12H21M21 12L18 9M21 12L18 15" stroke="#625F5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="-28" y="-104" width="240" height="176" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+</defs>
+</svg>

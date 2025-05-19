@@ -1,0 +1,92 @@
+name: Deploy Next.js App to EC2
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Build Next.js app
+        run: npm run build
+      
+      - name: Install SSH key
+        uses: shimataro/ssh-key-action@v2
+        with:
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          known_hosts: unnecessary
+          if_key_exists: replace
+      
+      - name: Adding Known Hosts
+        run: ssh-keyscan -H ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
+      
+      - name: Deploy to EC2
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          APP_DIR: /home/ubuntu/nextjs-app
+        run: |
+          echo "::group::Preparing deployment files"
+          # Create a tar of only essential files
+          tar -czf nextjs-app.tar.gz \
+            --exclude='node_modules' \
+            --exclude='.git' \
+            --exclude='.next/cache' \
+            .next package.json package-lock.json public
+          ls -lah nextjs-app.tar.gz
+          echo "::endgroup::"
+          
+          echo "::group::Copying files to EC2"
+          # Copy the tar file to the EC2 instance
+          scp nextjs-app.tar.gz $EC2_USER@$EC2_HOST:~/
+          echo "::endgroup::"
+          
+          echo "::group::Executing deployment on EC2"
+          ssh $EC2_USER@$EC2_HOST << 'ENDSSH'
+            echo "[EC2] Starting deployment process..."
+            
+            # Stop existing application
+            pm2 delete nextjs-app 2>/dev/null || echo "No existing app to delete"
+            
+            # Clean up old files
+            rm -rf ~/nextjs-app
+            mkdir -p ~/nextjs-app
+            
+            # Extract new files
+            tar -xzf ~/nextjs-app.tar.gz -C ~/nextjs-app
+            
+            # Install dependencies
+            cd ~/nextjs-app
+            npm ci --production
+            
+            # Start application
+            pm2 start npm --name "nextjs-app" -- start
+            
+            # Save PM2 process list
+            pm2 save
+            
+            # Clean up
+            rm ~/nextjs-app.tar.gz
+            
+            echo "[EC2] Deployment complete!"
+          ENDSSH
+          echo "::endgroup::"
+          
+          echo "::group::Verifying deployment"
+          ssh $EC2_USER@$EC2_HOST "pm2 list && echo 'Recent logs:' && pm2 logs nextjs-app --lines 10"
+          echo "::endgroup::"

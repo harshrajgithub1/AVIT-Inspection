@@ -1,0 +1,23 @@
+<svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="prime:twitter" clip-path="url(#clip0_697_459)">
+<g id="Group">
+<g id="Clip path group">
+<mask id="mask0_697_459" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="17">
+<g id="primeTwitter0">
+<path id="Vector" d="M0 0.445312H16V16.4453H0V0.445312Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_697_459)">
+<g id="Group_2">
+<path id="Vector_2" d="M12.6 1.19531H15.0537L9.69372 7.33703L16 15.6959H11.0629L7.19314 10.6273L2.77029 15.6959H0.314286L6.04686 9.12446L0 1.19646H5.06286L8.55543 5.82846L12.6 1.19531ZM11.7371 14.2239H13.0971L4.32 2.59074H2.86171L11.7371 14.2239Z" fill="black"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_697_459">
+<rect width="16" height="16" fill="white" transform="translate(0 0.445312)"/>
+</clipPath>
+</defs>
+</svg>
