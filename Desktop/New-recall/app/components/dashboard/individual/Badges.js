@@ -245,14 +245,15 @@ export default function Badges() {
 
                 {showTooltip && (
                   <div className="absolute top-full mt-2 bg-white text-sm text-black px-3 py-1 rounded-lg shadow-md z-20 border border-gray-300 whitespace-nowrap">
-                    {/* Items Recycled:  */}
-                    {/* <p className="text-sm mt-2 text-[#8F8F8F]">
-                      Items Recycled: {nextBadge?.cans_required ?? "N/A"}
-                    </p>
+                  
+               {/* <p className="text-sm mt-2 text-[#8F8F8F]">
+                      Items Recycledlorem: {nextBadge?.cans_required ?? "N/A"}
+                    </p>  
                     <p className="text-sm text-[#8F8F8F]">
                       Badges Earned: {nextBadge?.order ?? "N/A"}
-                    </p> */}
-                    <p>You are 400 {nextBadge?.cans_required ?? "N/A"} points away to earn a Silver Recall Badge keep recycling</p>
+                    </p>  */}
+                  
+
                   </div>
                 )}
               </div>
@@ -268,6 +269,8 @@ export default function Badges() {
                 <p className="text-sm text-[#8F8F8F]">
                   Badges Earned: {nextBadge?.order ?? "N/A"}
                 </p>
+                <p className="text-black">You are 400 {nextBadge?.cans_required ?? "N/A"} points away to earn a Silver Recall Badge keep recycling
+                    </p>
               </div>
             </div>
           </div>
